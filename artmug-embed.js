@@ -8,7 +8,21 @@
   if (window.__momonEmbed) return;
   window.__momonEmbed = true;
 
-  var OFFSET = 70; // 이동할 때 화면 위쪽에 남길 여백(px)
+  var OFFSET = 20; // 메뉴로 이동했을 때 섹션 위에 남길 여백(px)
+
+  // 화면 위에 붙어 있는 상단 바(아트머그 헤더 등)가 있으면 그 높이만큼 더 내려서 가리지 않게 함
+  function topBarHeight() {
+    var h = 0, els = document.querySelectorAll('body *');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.offsetHeight === 0 || el.offsetHeight > 200) continue;
+      var pos = getComputedStyle(el).position;
+      if (pos !== 'fixed' && pos !== 'sticky') continue;
+      var r = el.getBoundingClientRect();
+      if (r.top <= 1 && r.bottom > 0 && r.width > window.innerWidth * 0.6) h = Math.max(h, r.bottom);
+    }
+    return h;
+  }
   var frame = null, childOrigin = '', contentHeight = 0, sections = {};
   var pageLoaded = document.readyState === 'complete', applied = false, ticking = false;
 
@@ -50,7 +64,7 @@
   function goTo(name) {
     if (name === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (!frame) return;
-    var y = frameTop() + (sections[name] || 0) - OFFSET;
+    var y = frameTop() + (sections[name] || 0) - OFFSET - topBarHeight();
     window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   }
 
