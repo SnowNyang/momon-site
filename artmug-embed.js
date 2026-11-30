@@ -63,8 +63,20 @@
 
   function goTo(name) {
     if (name === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (name === 'ask') {                   // 문의하기: 아트머그 '가격 옵션 / 작가에게 문의' 칸으로
+      var box = document.getElementById('goodsOrder');
+      if (!box) {
+        var all = document.querySelectorAll('body *');
+        for (var i = 0; i < all.length && !box; i++) {
+          var t = (all[i].textContent || '').trim();
+          if (all[i].children.length < 4 && t.length < 30 && (t.indexOf('가격 옵션') === 0 || t.indexOf('작가에게 문의') === 0) && all[i].offsetHeight) box = all[i];
+        }
+      }
+      if (box) window.scrollTo({ top: Math.max(0, box.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - OFFSET - topBarHeight()), behavior: 'smooth' });
+      return;
+    }
     if (!frame) return;
-    var y = frameTop() + (sections[name] || 0) - OFFSET - topBarHeight();
+    var y = frameTop() + (name === 'intro' ? 0 : (sections[name] || 0)) - OFFSET - topBarHeight();  // intro = 사이트 맨 위
     window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   }
 
@@ -109,7 +121,10 @@
       '.momon-dock-bottom{top:auto!important;bottom:18px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:auto!important;max-width:calc(100vw - 24px)!important;display:flex!important;align-items:center;gap:2px;padding:6px!important;border-radius:999px!important;white-space:nowrap;overflow-x:auto}' +
       '.momon-dock-bottom>div{display:none!important}' +
       '.momon-dock-bottom a{display:inline-block!important;margin:0!important;padding:8px 14px!important;border-radius:999px!important}' +
-      '.momon-dock-bottom a:hover{transform:none!important}';
+      '.momon-dock-bottom a:hover{transform:none!important}' +
+      'a[href="#momon-intro"]{transition:color .2s!important}' +
+      'a[href="#momon-intro"]:hover{background:transparent!important;color:#343849!important;transform:none!important}' +
+      '.momon-dock-bottom a[href="#momon-intro"]{display:none!important}';
     (document.head || document.documentElement).appendChild(st);
   }
 
