@@ -191,6 +191,12 @@ const dlg=document.getElementById("gifDialog"),big=document.getElementById("gifL
 function place(){if(!vh||!dlg.open)return;dlg.style.position="absolute";dlg.style.margin="0 auto";dlg.style.left="0";dlg.style.right="0";dlg.style.bottom="auto";dlg.style.maxHeight=Math.round(vh*.94)+"px";big.style.maxHeight=Math.round(vh*.76)+"px";dlg.style.top=Math.round(vt+Math.max(12,(vh-dlg.offsetHeight)/2))+"px"}
 function pre(){if(!vh)return;dlg.style.position="absolute";dlg.style.margin="0 auto";dlg.style.left="0";dlg.style.right="0";dlg.style.bottom="auto";dlg.style.maxHeight=Math.round(vh*.94)+"px";big.style.maxHeight=Math.round(vh*.76)+"px";dlg.style.top=Math.round(vt+12)+"px"}const orig=window.openGif;window.openGif=function(i){pre();orig(i);place()};big.addEventListener("loadedmetadata",place);
 })();
+
+/* 영상 가장자리 1~2px 의 검은 줄(잘라 낸 영상에 자주 남아요)이 안 보이게 살짝 가리기 */
+(()=>{const trim=v=>{const vw=v.videoWidth,vh=v.videoHeight,W=v.clientWidth,H=v.clientHeight;if(!vw||!W||!H)return;const s=Math.min(W/vw,H/vh),e=2*s,x=(W-vw*s)/2+e,y=(H-vh*s)/2+e;v.style.clipPath="inset("+y.toFixed(2)+"px "+x.toFixed(2)+"px "+y.toFixed(2)+"px "+x.toFixed(2)+"px)";if(v.parentElement.classList.contains("gif-frame"))v.parentElement.style.background="#fff"};
+const vs=[...document.querySelectorAll(".gif-frame video"),document.getElementById("gifLarge")].filter(Boolean);
+const ro=window.ResizeObserver?new ResizeObserver(es=>es.forEach(x=>trim(x.target))):null;
+vs.forEach(v=>{v.addEventListener("loadedmetadata",()=>trim(v));if(ro)ro.observe(v);if(v.readyState>=1)trim(v)})})();
 </script><script>(()=>{const links=[...document.querySelectorAll('.float-nav a[href^="#"]:not(.to-top)')],secs=links.map(a=>document.querySelector(a.getAttribute("href")));function spy(){let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=innerHeight*0.4)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs.length-1;links.forEach((a,i)=>a.classList.toggle("active",i===cur))}addEventListener("scroll",spy,{passive:true});addEventListener("resize",spy);spy()})();</script><script>(()=>{let done=false;const go=c=>{if(done)return;done=true;window.CONTENT=c||{};const s=document.createElement("script");s.textContent=document.getElementById("mainJs").textContent;document.body.appendChild(s)};
 const pv=new URLSearchParams(location.search);
 if(pv.get("preview")&&window.parent!==window){document.documentElement.dataset.preview="1";   /* 관리 페이지(edit.html) 미리보기 */
