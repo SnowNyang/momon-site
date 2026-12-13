@@ -240,7 +240,7 @@ function drawPanel(){
     h+='<p class="help">카드를 누르면 작가님 아트머그 페이지가 새 탭으로 열려요. <b>아트머그 주소</b>에는 작가님 상품 페이지 주소를 그대로 붙여 넣으면 돼요. 썸네일을 안 올리면 원래 있던 그림이 쓰여요.</p>';
     L.forEach((p,i)=>{const P="partners."+i,src=p.img?mediaUrl(p.img):"assets/partner-"+p.uid+".jpg";
       h+='<div class="cardE"><div class="hd"><img src="'+esc(src)+'" alt="" style="width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--pink-l)" onerror="this.style.visibility=\'hidden\'"><b>'+esc(p.name||"새 작가")+'</b>'+OPS("partners",i,L.length)+'</div>';
-      h+='<div class="g2">'+inp(P+".name","이름 (뒤에 \'작가\'가 붙어요)")+'<div><small>아트머그 주소 (또는 uid 숫자)</small><input class="t" data-uid="'+i+'" value="'+(p.uid?"https://artmug.kr/index.php?channel=view&uid="+esc(p.uid):"")+'" placeholder="https://artmug.kr/index.php?channel=view&uid=..."></div></div>';
+      h+='<div class="g2">'+inp(P+".name","이름 (뒤에 \'작가님\'이 붙어요)")+'<div><small>아트머그 주소 (또는 uid 숫자)</small><input class="t" data-uid="'+i+'" value="'+(p.uid?"https://artmug.kr/index.php?channel=view&uid="+esc(p.uid):"")+'" placeholder="https://artmug.kr/index.php?channel=view&uid=..."></div></div>';
       h+='<div style="margin-top:8px">'+inp(P+".desc","혜택 (예: 일러스트 5만원 + 리깅 5만원 할인)")+'</div>';
       h+='<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn line sm" data-pthumb="'+i+'">썸네일 올리기</button>'+(p.img?'<button class="btn line sm" data-pthumbdel="'+i+'">올린 썸네일 지우기</button>':"")+'</div></div>'});
     h+='<button class="btn line sm" data-add="partners" data-tpl=\''+esc(JSON.stringify({name:"",uid:"",desc:"",img:""}))+'\'>+ 작가 추가</button>';
