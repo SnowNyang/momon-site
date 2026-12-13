@@ -2,7 +2,7 @@
   "status": {
     "open": true,
     "openText": "예약 접수중",
-    "closedText": "12월 재오픈 예정"
+    "closedText": "1월 재오픈 예정"
   },
   "counts": {
     "year": 27,
@@ -137,7 +137,7 @@
   ],
   "partners": [
     {
-      "name": "하리",
+      "name": "하리님",
       "uid": 40270,
       "desc": "일러스트 5만원 + 리깅 5만원 할인",
       "img": ""
